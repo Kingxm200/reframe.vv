@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { useVideoEditor } from "@/hooks/useVideoEditor";
 import { TextOverlay, isAudioFormat } from "@/lib/types";
 import FileUpload from "./FileUpload";
+import ClipSuggestionsPanel from "./ClipSuggestionsPanel";
 import PrivacyBanner from "./PrivacyBanner";
 import VideoPreview from "./VideoPreview";
 import PresetSelector from "./PresetSelector";
@@ -506,6 +507,15 @@ export default function VideoEditor() {
                 fileError={fileError}
                 duration={duration}
               />
+
+              {file && (
+                <ClipSuggestionsPanel
+                  file={file}
+                  duration={duration}
+                  onApply={(start, end) => updateRecipe({ trimStart: start, trimEnd: end })}
+                  onPreview={(time) => seekTo(time)}
+                />
+              )}
 
               {file && (
                 <>
