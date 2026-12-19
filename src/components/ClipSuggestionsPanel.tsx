@@ -40,6 +40,10 @@ export default function ClipSuggestionsPanel({ file, duration, onApply, onPrevie
   );
 
   const handleTranscribe = async () => {
+    const accepted = window.confirm(
+      "Transcription sends this video file to the configured transcription service. This uses mobile data and the service may process the video outside your device. Continue?"
+    );
+    if (!accepted) return;
     setLoading(true);
     setError("");
     setNotice("");
@@ -100,6 +104,9 @@ export default function ClipSuggestionsPanel({ file, duration, onApply, onPrevie
         </button>
       </div>
 
+      <p className="text-[11px] leading-5 text-[var(--muted)]">
+        Transcription sends the video to the configured service and uses data. Your editing and export still run in this browser.
+      </p>
       {!configured && (
         <p className="callout callout-warning text-xs">
           The clip-ranking and review interface is ready, but live transcription needs a separately hosted HTTPS service. The service must accept a video file and return timestamped transcript segments. Provider credentials must stay on that service, never in this browser app.
