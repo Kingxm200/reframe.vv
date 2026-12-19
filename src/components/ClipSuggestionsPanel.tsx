@@ -23,7 +23,7 @@ function timeLabel(seconds: number): string {
 }
 
 function scoreLabel(score: number): string {
-  return `${Math.round(score * 100)}% match`;
+  return `Signal score ${Math.round(score * 100)}/100`;
 }
 
 export default function ClipSuggestionsPanel({ file, duration, onApply, onPreview }: Props) {
